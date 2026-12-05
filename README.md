@@ -1,44 +1,47 @@
+[🇫🇷 Français](README.fr.md)
+
 # zann
 
-Télécharge la musique de YouTube / YouTube Music pour un baladeur : meilleur audio disponible en M4A sans réencodage, tags complets, cover carrée intégrée, rangement **Artiste / Album / Piste**.
+Downloads music from YouTube / YouTube Music for a portable player: best available audio as M4A with no re-encoding, full tags, embedded square cover, sorted into **Artist / Album / Track**.
 
-Surcouche à [yt-dlp](https://github.com/yt-dlp/yt-dlp) : un profil de config, une fonction fish et un petit script pour les artistes sans chaîne officielle.
+Built on top of [yt-dlp](https://github.com/yt-dlp/yt-dlp): a config profile, a fish function and a small script for artists without an official channel.
 
-## Utilisation
+## Usage
 
 ```fish
-ytdl <lien>                 # morceau, album, playlist ou chaîne d'artiste
-ytdl liste.txt              # un lien par ligne (# = commentaire)
-ytdl lien1 liste.txt lien2  # mélange possible
-ytdl -v <lien>              # options yt-dlp acceptées (forme --option=valeur)
+ytdl <link>                 # track, album, playlist or artist channel
+ytdl list.txt               # one link per line (# = comment)
+ytdl link1 list.txt link2   # can be mixed
+ytdl -v <link>              # yt-dlp options accepted (--option=value form)
 ```
 
-- **Chaîne d'artiste** (`@pseudo` ou `/channel/UC…`) : récupère tous ses albums, EP et singles.
-- **Artiste sans chaîne officielle** (chaîne « Topic ») : la liste des sorties est récupérée automatiquement via YouTube Music (`ytdl-albums`), rien à faire de plus.
-- **Déjà téléchargé** : ignoré grâce à l'archive, on peut relancer sans risque.
+- **Artist channel** (`@handle` or `/channel/UC…`): downloads all their albums, EPs and singles.
+- **Artist without an official channel** ("Topic" channel): the list of releases is fetched automatically from YouTube Music (`ytdl-albums`), nothing else to do.
+- **Already downloaded**: skipped thanks to the archive, safe to run again.
 
 ```fish
-ytdl-albums <ID UC…>        # liste seule des albums d'un artiste (debug)
+ytdl-albums <UC… ID>        # only list an artist's albums (debug)
 ```
 
 ## Installation
 
-Dépendances : `yt-dlp`, `ffmpeg`, `python-mutagen`, `deno`, `yt-dlp-ejs`, `python-ytmusicapi`.
+Dependencies: `yt-dlp`, `ffmpeg`, `python-mutagen`, `deno`, `yt-dlp-ejs`, `python-ytmusicapi`.
 
 ```fish
 git clone https://github.com/Amirlaevin/Zann.git ~/Zann
-. ~/Zann/install.fish
+fish ~/Zann/install.fish
 ```
 
-Le script met les fichiers en place (liens vers le dépôt : une mise à jour du dépôt suffit) et signale les dépendances manquantes, sans rien installer.
+The script puts the files in place (links to the repository: updating the repository is enough) and reports missing dependencies, without installing anything.
 
-Les morceaux arrivent dans `~/Musique`, rangés par artiste.
+Tracks are saved to `~/Music/Zann`, sorted by artist.
 
-## Limites connues
+## Known limitations
 
-- Vidéos avec vérification d'âge : ignorées (pas de cookies).
-- Clips glissés par YouTube dans certains albums : téléchargés tels quels (titre moins propre).
+- The `ytdl` command only works in fish.
+- Age-restricted videos: skipped (no cookies).
+- Music videos slipped into some albums by YouTube: downloaded as is (less clean title).
 
-## Licence
+## License
 
 GPL-3.0
