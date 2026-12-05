@@ -26,8 +26,8 @@ ytdl-albums <ID UC…>        # liste seule des albums d'un artiste (debug)
 Dépendances : `yt-dlp`, `ffmpeg`, `python-mutagen`, `deno`, `yt-dlp-ejs`, `python-ytmusicapi`.
 
 ```fish
-git clone <dépôt> ~/Projects/zann
-~/Projects/zann/install.fish
+git clone https://github.com/Amirlaevin/Zann.git ~/Zann
+. ~/Zann/install.fish
 ```
 
 Le script met les fichiers en place (liens vers le dépôt : une mise à jour du dépôt suffit) et signale les dépendances manquantes, sans rien installer.
