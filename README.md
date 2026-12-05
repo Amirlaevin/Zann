@@ -1,6 +1,6 @@
 [🇫🇷 Français](README.fr.md)
 
-# zann
+# Zann
 
 Downloads music from YouTube / YouTube Music for a portable player: best available audio as M4A with no re-encoding, full tags, embedded square cover, sorted into **Artist / Album / Track**.
 

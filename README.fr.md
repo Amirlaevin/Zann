@@ -1,6 +1,6 @@
 [🇬🇧 English](README.md)
 
-# zann
+# Zann
 
 Télécharge la musique de YouTube / YouTube Music pour un baladeur : meilleur audio disponible en M4A sans réencodage, tags complets, cover carrée intégrée, rangement **Artiste / Album / Piste**.
 
