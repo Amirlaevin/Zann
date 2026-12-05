@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""ytdl-albums — liste les sorties (albums, EP, singles) d'un artiste YouTube Music.
+
+Usage  : ytdl-albums <URL ou ID de chaîne UC…>
+Sortie : une URL de playlist d'album (OLAK5uy_…) par ligne sur stdout,
+         albums d'abord (pour que l'archive range les doublons dans l'album
+         plutôt que dans le single).
+Dépend : ytmusicapi (aucun compte requis).
+"""
+import re
+import sys
+import time
+
+PROG = "ytdl-albums"
+
+# Ordre volontaire : albums, puis EP, puis singles
+SECTIONS = ("albums", "eps", "singles")
+
+
+def warn(msg: str) -> None:
+    """Message sur stderr (stdout est réservé aux URL)."""
+    print(f"{PROG} : {msg}", file=sys.stderr)
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        warn(f"usage : {PROG} <URL ou ID UC…>")
+        return 2
+
+    match = re.search(r"UC[\w-]{22}", sys.argv[1])
+    if not match:
+        warn("ID de chaîne UC… introuvable (les @pseudo ne sont pas gérés ici)")
+        return 2
+    channel_id = match.group(0)
+
+    try:
+        from ytmusicapi import YTMusic
+    except ImportError:
+        warn("module ytmusicapi introuvable (paquet python-ytmusicapi)")
+        return 1
+
+    try:
+        yt = YTMusic()
+        artist = yt.get_artist(channel_id)
+    except Exception as exc:
+        warn(f"artiste introuvable sur YouTube Music ({exc})")
+        return 1
+
+    # --- Collecte des sorties, section par section
+    releases = []
+    for key in SECTIONS:
+        section = artist.get(key)
+        if not section:
+            continue
+        items = section.get("results", [])
+        # La page artiste ne montre qu'un extrait : la liste complète
+        # demande un appel supplémentaire quand browseId/params existent
+        if section.get("browseId") and section.get("params"):
+            try:
+                items = yt.get_artist_albums(section["browseId"], section["params"], limit=None)
+            except Exception as exc:
+                warn(f"liste complète '{key}' indisponible, extrait seul ({exc})")
+        releases.extend(items)
+
+    # --- Résolution album → playlist audio, sans doublon, ordre conservé
+    seen = set()
+    found = 0
+    for release in releases:
+        browse_id = release.get("browseId")
+        if not browse_id or browse_id in seen:
+            continue
+        seen.add(browse_id)
+        try:
+            playlist_id = yt.get_album(browse_id).get("audioPlaylistId")
+        except Exception as exc:
+            warn(f"« {release.get('title', browse_id)} » ignoré ({exc})")
+            continue
+        if playlist_id:
+            # flush : affichage immédiat en usage direct (la liste peut être longue)
+            print(f"https://www.youtube.com/playlist?list={playlist_id}", flush=True)
+            found += 1
+        time.sleep(0.5)  # politesse envers l'API
+
+    if found == 0:
+        warn("aucune sortie trouvée")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
